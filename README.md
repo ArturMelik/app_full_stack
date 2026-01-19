@@ -93,11 +93,7 @@ DB_NAME=nombre_db
 JWT_SECRET=tu_secreto
 
 
-(Modifica según tu configuración)
-
 🔌 Endpoints principales (API)
-
-(Opcional, completa según tu backend real)
 
 Usuarios
 
