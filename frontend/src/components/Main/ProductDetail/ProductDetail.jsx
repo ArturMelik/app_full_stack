@@ -28,7 +28,7 @@ const ProductDetail = () => {
     setPage(1); // Siempre volvemos a la página 1 al buscar
   };
 
-  //  alternar ordenamiento (de mas menos o menos mas)
+  //  alternar ordenamiento (de mas menos o menos mas) (field = name, price, relevancia)
   const handleSort = (field) => {
     if (sortField === field) {
       setSortOrder(sortOrder === "asc" ? "desc" : "asc"); // alterna
@@ -36,8 +36,10 @@ const ProductDetail = () => {
       setSortField(field);
       setSortOrder("asc"); // nuevo campo, empieza ascendente
     }
-    setPage(1); // reset a primera página cuando cambias la ordenación
+    setPage(1); // reset a primera página cuando cambio la ordenación
   };
+
+
 
   useEffect(() => {
     const fetchData = async () => {
@@ -76,6 +78,8 @@ const ProductDetail = () => {
       }
     };
 
+
+
     fetchData();
   }, [id, page, sortField, sortOrder, searchTerm]);
 
@@ -88,12 +92,12 @@ const ProductDetail = () => {
         <h1>Detalle del Producto</h1>
 
         <article>
-          {/* Columna 1: Imagen */}
+          {/* Imagen */}
           <div>
             <img src={data.img} alt={data.name} />
           </div>
 
-          {/* Columna 2: Datos */}
+          {/* Datos */}
           <div>
             <span>{data.provider_name}</span>
             <h2>{data.name}</h2>
@@ -113,6 +117,8 @@ const ProductDetail = () => {
       </section>
     );
   }
+
+
 
   // Si no hay ID, mostro lista
   if (!id && Array.isArray(data)) {
@@ -160,6 +166,7 @@ const ProductDetail = () => {
             {sortField === "price" ? (sortOrder === "asc" ? "▲" : "▼") : ""}
           </button>
         </nav>
+
 
         {/* Tarjeta Productos*/}
         <section className="product-list">
