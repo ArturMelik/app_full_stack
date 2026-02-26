@@ -13,7 +13,11 @@ function Login() {
     setSuccess("");
 
     try {
-      const response = await fetch("http://localhost:5000/api/auth/login", {
+      // LLAMADA A LA VARIABLE DE ENTORNO
+      const apiUrl = import.meta.env.VITE_BACKEND_URL;
+
+      // Usamos backticks `` y la variable ${apiUrl} en el fetch
+      const response = await fetch(`${apiUrl}/api/auth/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

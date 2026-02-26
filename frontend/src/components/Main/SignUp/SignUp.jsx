@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 
 const SignUp = () => {
   const [username, setUsername] = useState("");
-  const [email, setEmail]       = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   const [error, setError] = useState(null);
@@ -15,8 +15,11 @@ const SignUp = () => {
     setError(null);
 
     try {
-      // Endpoint correcto según tu backend
-      const res = await axios.post("http://localhost:5000/api/auth/signup", {
+      // LLAMADA A LA VARIABLE DE ENTORNO
+      const apiUrl = import.meta.env.VITE_BACKEND_URL;
+
+      // Usamos backticks `` y la variable ${apiUrl}
+      const res = await axios.post(`${apiUrl}/api/auth/signup`, {
         username,
         email,
         password

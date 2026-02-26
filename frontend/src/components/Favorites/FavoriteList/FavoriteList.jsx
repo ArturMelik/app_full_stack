@@ -11,17 +11,19 @@ const FavoriteList = () => {
 
   const token = localStorage.getItem("token");
 
+  // Definimos la URL base fuera para usarla en varias funciones
+  const apiUrl = import.meta.env.VITE_BACKEND_URL;
+
   useEffect(() => {
     const fetchFavorites = async () => {
       if (!token) {
-        // detenemos el loading
-        // el renderizado condicional se encargará de mostrar el aviso de login.
         setLoading(false);
         return;
       }
 
       try {
-        const url = "http://localhost:5000/api/favorites";
+        // 🌟 GET: Cargar la lista desde la nube
+        const url = `${apiUrl}/api/favorites`;
         const response = await axios.get(url, {
           headers: { Authorization: `Bearer ${token}` },
         });
@@ -35,15 +37,19 @@ const FavoriteList = () => {
     };
 
     fetchFavorites();
-  }, [token]);
+  }, [token, apiUrl]); // Añadimos apiUrl a las dependencias por buena práctica
 
   const deleteFavorite = async (productId) => {
     try {
-      await axios.delete(`http://localhost:5000/api/favorites/`, {
+      // 🌟 DELETE: Eliminar de la base de datos en la nube
+      await axios.delete(`${apiUrl}/api/favorites`, {
         headers: { Authorization: `Bearer ${token}` },
-        data: { id_product: productId },
+        data: { id_product: productId }, // Axios requiere 'data' para el body en DELETE
       });
+      
+      // Actualizamos el estado local para que el producto desaparezca de la vista
       setFavorites((prev) => prev.filter((f) => f.id_product !== productId));
+      alert("Producto eliminado de favoritos.");
     } catch (err) {
       console.error("Error al borrar favorito:", err);
       alert("No se pudo eliminar el producto.");
