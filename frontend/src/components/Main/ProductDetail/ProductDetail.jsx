@@ -44,17 +44,19 @@ const ProductDetail = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
+        // AQUÍ ESTÁ LA MAGIA: Llamamos a tu variable de entorno
+        const apiUrl = import.meta.env.VITE_BACKEND_URL;
         let url;
 
         if (id) {
           // Detalle de producto individual
-          url = `http://localhost:5000/api/products/${id}`;
+          url = `${apiUrl}/api/products/${id}`;
         } else if (searchTerm) {
           // Si el usuario está buscando algo
-          url = `http://localhost:5000/api/products/search?q=${searchTerm}&sort=${sortField}&order=${sortOrder}`;
+          url = `${apiUrl}/api/products/search?q=${searchTerm}&sort=${sortField}&order=${sortOrder}`;
         } else {
           // Lista general con paginación y orden
-          url = `http://localhost:5000/api/products?page=${page}&limit=10&sort=${sortField}&order=${sortOrder}`;
+          url = `${apiUrl}/api/products?page=${page}&limit=10&sort=${sortField}&order=${sortOrder}`;
         }
 
         const response = await axios.get(url);

@@ -20,9 +20,15 @@ pool.query('SELECT NOW()')
     .then(res => console.log('✅ Conexión SQL establecida y probada con éxito.'))
     .catch(err => console.error('❌ ERROR CRÍTICO: No se pudo conectar a PostgreSQL.', err.stack));
 
-// Configurar Middlewares
-app.use(cors());
-app.use(express.json()); 
+    // Configurar Middlewares
+    // Configuración de CORS profesional
+const corsOptions = {
+    // Acepta peticiones de la URL de producción (cuando exista) o de tu React local
+    origin: process.env.FRONTEND_URL || 'http://localhost:5173', // Cambia el 5173 si tu React usa otro puerto localmente
+    optionsSuccessStatus: 200
+};
+
+app.use(cors(corsOptions));app.use(express.json()); 
 
 // Importar el archivo de rutas
 const userRoutes = require('./routes/users.route.js'); 
